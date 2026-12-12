@@ -1,0 +1,111 @@
+<form class="home-search" role="search">
+	<label class="visually-hidden" for="home-search-input">Tìm trong tài liệu</label>
+	<input
+		id="home-search-input"
+		name="q"
+		type="search"
+		placeholder="Thử tìm: coin, pet, cấp độ..."
+		autocomplete="off"
+	/>
+	<button type="submit">Tìm tài liệu <span aria-hidden="true">↗</span></button>
+</form>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('.home-search');
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const query = form.querySelector<HTMLInputElement>('input')?.value.trim();
+		const searchTrigger = document.querySelector<HTMLButtonElement>(
+			'site-search button[data-open-modal]'
+		);
+		const searchRoot = document.querySelector('#starlight__search');
+
+		if (!searchTrigger || !searchRoot) return;
+
+		const observer = new MutationObserver(() => {
+			const searchInput = searchRoot.querySelector<HTMLInputElement>('input');
+			if (!searchInput) return;
+
+			if (query) {
+				searchInput.value = query;
+				searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+			}
+			searchInput.focus();
+			observer.disconnect();
+		});
+
+		observer.observe(searchRoot, { childList: true, subtree: true });
+		searchTrigger.click();
+
+		const searchInput = searchRoot.querySelector<HTMLInputElement>('input');
+		if (searchInput) {
+			if (query) {
+				searchInput.value = query;
+				searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+			}
+			searchInput.focus();
+			observer.disconnect();
+		}
+	});
+</script>
+
+<style>
+	.home-search {
+		display: flex;
+		width: 100%;
+		max-width: 34rem;
+		min-height: 3.25rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.6rem;
+		background: var(--sl-color-bg);
+		padding: 0.3rem;
+	}
+
+	.home-search:focus-within {
+		border-color: var(--sl-color-green);
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--sl-color-green) 20%, transparent);
+	}
+
+	.home-search input {
+		min-width: 0;
+		flex: 1;
+		border: 0;
+		background: transparent;
+		color: var(--sl-color-text);
+		padding: 0.65rem 0.8rem;
+		font: inherit;
+	}
+
+	.home-search input:focus {
+		outline: none;
+	}
+
+	.home-search button {
+		flex: 0 0 auto;
+		border: 0;
+		border-radius: 0.4rem;
+		background: var(--sl-color-accent);
+		color: var(--sl-color-text-invert);
+		padding: 0.55rem 0.85rem;
+		font: inherit;
+		font-weight: 650;
+		cursor: pointer;
+	}
+
+	.home-search button:hover {
+		background: var(--sl-color-accent-high);
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		margin: -1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+</style>

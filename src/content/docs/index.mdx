@@ -1,40 +1,59 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
+title: TGA Bots
+description: Hướng dẫn sử dụng bot và các tính năng trong server TGA.
 template: splash # Remove or comment out this line to display the site sidebar on this page.
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  tagline: Tất cả hướng dẫn sử dụng TGA Bots, gọn trong một nơi.
   image:
-    file: ../../assets/houston.webp
+    file: ../../assets/caomap.png
+    alt: Cáo linh vật TGA Bots
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Bắt đầu sử dụng
+      link: /tga-bots/bat-dau/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
-      variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import HomeSearch from '../../HomeSearch.astro';
 
-## Next steps
+export const docsPath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/tga-bots/`;
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
-</CardGrid>
+<section class="home-search-section" aria-labelledby="home-search-title">
+	<div>
+		<p class="section-kicker">TRUNG TÂM TÀI LIỆU</p>
+		<h2 id="home-search-title">Bạn đang cần tìm gì?</h2>
+		<p>Tìm lệnh, tính năng hoặc hướng dẫn của bot.</p>
+	</div>
+	<HomeSearch />
+</section>
+
+<section class="featured-docs" aria-labelledby="featured-docs-title">
+	<div class="featured-heading">
+		<div>
+			<p class="section-kicker">ĐỌC NHANH</p>
+			<h2 id="featured-docs-title">Tài liệu nổi bật</h2>
+		</div>
+		<a class="all-docs-link" href={`${docsPath}bat-dau/`}>Xem tài liệu <span aria-hidden="true">→</span></a>
+	</div>
+	<div class="featured-doc-grid">
+		<a class="featured-doc" href={`${docsPath}bat-dau/`}>
+			<span class="doc-number">01 / BẮT ĐẦU</span>
+			<h3>Làm quen với bot</h3>
+			<p>Cách gọi lệnh, cú pháp và những điều cần biết trước khi sử dụng.</p>
+		</a>
+		<a class="featured-doc" href={`${docsPath}coin-va-nhiem-vu/`}>
+			<span class="doc-number">02 / KINH TẾ</span>
+			<h3>Coin và nhiệm vụ</h3>
+			<p>Điểm danh, làm nhiệm vụ, nhận coin và chuyển tiền.</p>
+		</a>
+		<a class="featured-doc" href={`${docsPath}cap-do-va-ho-so/`}>
+			<span class="doc-number">03 / HỒ SƠ</span>
+			<h3>Cấp độ và hồ sơ</h3>
+			<p>Theo dõi XP, thứ hạng và tùy chỉnh hồ sơ của bạn.</p>
+		</a>
+		<a class="featured-doc" href={`${docsPath}cua-hang-va-thu-cung/`}>
+			<span class="doc-number">04 / CỬA HÀNG</span>
+			<h3>Thú cưng và vật phẩm</h3>
+			<p>Khám phá cửa hàng, nhận nuôi và chăm sóc thú cưng.</p>
+		</a>
+	</div>
+</section>

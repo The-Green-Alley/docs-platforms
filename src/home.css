@@ -1,0 +1,204 @@
+:root:has(.home-search-section) {
+	--sl-color-accent-low: #294333;
+	--sl-color-accent: #c9e76b;
+	--sl-color-accent-high: #e7f5b5;
+	--sl-color-text-accent: var(--sl-color-accent-high);
+	--sl-color-bg: #111a14;
+	--sl-color-bg-nav: #1b2920;
+	--sl-color-bg-sidebar: #17241b;
+	--sl-color-gray-1: #f0f2e8;
+	--sl-color-gray-2: #c7d0c5;
+	--sl-color-gray-5: #34443a;
+	--sl-color-gray-6: #202e25;
+	--sl-color-black: #111a14;
+	--sl-color-white: #f4f3e8;
+}
+
+:root[data-theme='light']:has(.home-search-section) {
+	--sl-color-accent-low: #e5efd9;
+	--sl-color-accent: #5d8038;
+	--sl-color-accent-high: #294425;
+	--sl-color-text-accent: var(--sl-color-accent-high);
+	--sl-color-bg: #f6f7ef;
+	--sl-color-bg-nav: #edf0e6;
+	--sl-color-bg-sidebar: #eef1e8;
+	--sl-color-gray-2: #485548;
+	--sl-color-gray-5: #d3dbcf;
+	--sl-color-gray-6: #e7ece2;
+	--sl-color-black: #f6f7ef;
+	--sl-color-white: #202a20;
+}
+
+:root:has(.home-search-section) .hero {
+	position: relative;
+	isolation: isolate;
+	padding-block: 2.25rem !important;
+}
+
+:root:has(.home-search-section) .hero::before {
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 100vw;
+	transform: translateX(-50%);
+	border-bottom: 1px solid var(--sl-color-gray-5);
+	background: var(--sl-color-bg-sidebar);
+	content: '';
+}
+
+:root:has(.home-search-section) .hero > img {
+	width: min(90%, 22rem);
+	filter: drop-shadow(0 1.25rem 1rem rgb(0 0 0 / 22%));
+}
+
+:root:has(.home-search-section) .hero h1 {
+	font-size: var(--sl-text-5xl);
+}
+
+:root:has(.home-search-section) .hero .actions {
+	margin-top: 0.25rem;
+}
+
+.home-search-section {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 1.1fr);
+	align-items: center;
+	gap: 2rem;
+	margin-block: 2.5rem 3.5rem;
+	padding: 1.5rem 1.75rem;
+	border-inline-start: 3px solid var(--sl-color-orange);
+	background: var(--sl-color-bg-sidebar);
+}
+
+.home-search-section h2,
+.featured-docs h2 {
+	margin: 0.15rem 0 0.5rem;
+	font-size: var(--sl-text-2xl);
+}
+
+.home-search-section p:not(.section-kicker) {
+	margin: 0;
+	color: var(--sl-color-gray-2);
+}
+
+.section-kicker,
+.doc-number {
+	margin: 0;
+	color: var(--sl-color-orange-high);
+	font-size: var(--sl-text-xs);
+	font-weight: 700;
+}
+
+:root[data-theme='light'] .section-kicker,
+:root[data-theme='light'] .doc-number {
+	color: var(--sl-color-orange-high);
+}
+
+.featured-docs {
+	margin-block: 0 3rem;
+}
+
+.featured-heading {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1.25rem;
+}
+
+.all-docs-link {
+	flex: 0 0 auto;
+	font-weight: 650;
+	text-decoration: none;
+}
+
+.all-docs-link span {
+	margin-inline-start: 0.25rem;
+}
+
+.featured-doc-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.9rem;
+}
+
+.featured-doc {
+	min-width: 0;
+	padding: 1.2rem 1.25rem 1.35rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-top: 3px solid var(--sl-color-green);
+	border-radius: 0.45rem;
+	background: var(--sl-color-bg-sidebar);
+	color: var(--sl-color-text);
+	text-decoration: none;
+	transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.featured-doc:nth-child(even) {
+	border-top-color: var(--sl-color-orange);
+}
+
+.featured-doc:hover {
+	border-color: var(--sl-color-accent);
+	transform: translateY(-2px);
+}
+
+.featured-doc h3 {
+	margin: 0.5rem 0 0.35rem;
+	color: var(--sl-color-white);
+	font-size: var(--sl-text-lg);
+}
+
+.featured-doc p {
+	margin: 0;
+	color: var(--sl-color-gray-2);
+}
+
+@media (min-width: 50rem) {
+	:root:has(.home-search-section) .hero {
+		grid-template-columns: 1.1fr 0.9fr;
+		gap: 2rem;
+		padding-block: 2.5rem !important;
+	}
+
+	:root:has(.home-search-section) .hero > img {
+		width: min(100%, 22rem);
+	}
+}
+
+@media (max-width: 40rem) {
+	:root:has(.home-search-section) .hero {
+		padding-block: 1.5rem !important;
+	}
+
+	:root:has(.home-search-section) .hero h1 {
+		font-size: var(--sl-text-4xl);
+	}
+
+	.home-search-section {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+		margin-block: 1.5rem 3rem;
+		padding: 1.25rem;
+	}
+
+	.featured-doc-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.featured-heading {
+		align-items: start;
+	}
+
+	.all-docs-link {
+		margin-top: 0.35rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.featured-doc {
+		transition: none;
+	}
+}

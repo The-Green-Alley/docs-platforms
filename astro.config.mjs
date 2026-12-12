@@ -8,8 +8,12 @@ export default defineConfig({
 	base: '/docs-platforms',
 	integrations: [
 		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+			title: '',
+			logo: { src: './src/assets/logotga1.png', alt: 'TGA Docs' },
+			customCss: ['./src/home.css'],
+			social: [
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/The-Green-Alley/docs-platforms' },
+			],
 			sidebar: [
 				{
 					label: 'TGA Bots',
