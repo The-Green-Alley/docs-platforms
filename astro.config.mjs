@@ -4,6 +4,8 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://the-green-alley.github.io',
+	base: '/docs-platforms',
 	integrations: [
 		starlight({
 			title: 'My Docs',
