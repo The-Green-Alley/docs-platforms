@@ -1,0 +1,14 @@
+---
+title: Giveaway
+description: Tham gia, tạo, kết thúc sớm và chọn lại người thắng giveaway.
+---
+
+Tham gia giveaway bằng cách bấm reaction 🎉 trên bài đăng. Bot tự kết thúc khi hết thời gian và chọn ngẫu nhiên người thắng.
+
+| Lệnh | Cách dùng |
+|---|---|
+| `tga give <thời_gian> <số_winner> <vật_phẩm>` | Tạo giveaway. Ví dụ: `tga give 2day 1 Giveaway`. Thời gian từ 1 giây đến dưới 7 ngày; có thể ghép như `1d 2h`. Số người thắng từ 1 đến 20. |
+| `tga give end <message_ID>` | Quản trị viên kết thúc giveaway sớm bằng ID bài đăng. |
+| `tga give reroll <message_ID>` | Quản trị viên chọn thêm người thắng từ những người tham gia chưa thắng. |
+
+Khi tạo giveaway, bot sẽ trả về ID bài đăng để dùng cho lệnh `end` hoặc `reroll`. Người tạo và người tham gia cần dùng kênh giveaway của server.

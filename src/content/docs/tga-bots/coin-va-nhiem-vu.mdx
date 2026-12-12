@@ -1,0 +1,17 @@
+---
+title: Coin và nhiệm vụ
+description: Quản lý số dư coin thường, Skybluecoin, điểm danh, nhiệm vụ hằng ngày và chuyển tiền.
+---
+
+Bot có coin thường và Skybluecoin. Coin thường có thể nhận qua điểm danh, nhiệm vụ, câu cá và trò chơi. Skybluecoin dùng cho một số pet và nâng cấp nhiệm vụ.
+
+| Lệnh | Cách dùng |
+|---|---|
+| `tga cash` | Xem số dư coin thường và Skybluecoin. |
+| `tga daily` | Nhận 100 coin thường. Có thể nhận lại sau mỗi 24 giờ. |
+| `tga quest` | Xem tiến độ nhiệm vụ hằng ngày. Gửi 10 tin nhắn đủ điều kiện nhận XP, sau đó chạy lại lệnh để nhận 250 coin thường. Tiến độ làm mới mỗi ngày. |
+| `tga quest upgrade` | Tăng vĩnh viễn thưởng mỗi nhiệm vụ thêm 50 coin thường, tốn 1 Skybluecoin. Có thể nâng cấp nhiều lần. |
+| `tga pay @thành_viên <số_coin>` | Chuyển coin thường cho thành viên khác trong server. Ví dụ: `tga pay @Minh 200`. Không thể chuyển cho chính mình hoặc bot. |
+| `tga lead-money` | Xem tối đa 10 thành viên có nhiều coin thường nhất. |
+
+Lệnh cộng tiền dành cho quản trị viên: `/economy` hoặc `tga economy @thành_viên <số_lượng> <cash|skybluecoin>`. Quản trị viên có thể cộng coin thường; chỉ chủ server hoặc chủ bot mới có thể cộng Skybluecoin.

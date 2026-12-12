@@ -10,6 +10,19 @@ export default defineConfig({
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
 			sidebar: [
 				{
+					label: 'TGA Bots',
+					items: [
+						{ label: 'Bắt đầu', slug: 'tga-bots/bat-dau' },
+						{ label: 'Cấp độ và hồ sơ', slug: 'tga-bots/cap-do-va-ho-so' },
+						{ label: 'Coin và nhiệm vụ', slug: 'tga-bots/coin-va-nhiem-vu' },
+						{ label: 'Cửa hàng và thú cưng', slug: 'tga-bots/cua-hang-va-thu-cung' },
+						{ label: 'Trò chơi', slug: 'tga-bots/tro-choi' },
+						{ label: 'Aura', slug: 'tga-bots/aura' },
+						{ label: 'Giveaway', slug: 'tga-bots/giveaway' },
+						{ label: 'Tiện ích và quản trị', slug: 'tga-bots/tien-ich-va-quan-tri' },
+					],
+				},
+				{
 					label: 'Guides',
 					items: [
 						// Each item here is one entry in the navigation menu.
