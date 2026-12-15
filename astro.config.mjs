@@ -11,12 +11,16 @@ export default defineConfig({
 			title: '',
 			logo: { src: './src/assets/logotga1.png', alt: 'TGA Docs' },
 			customCss: ['./src/home.css'],
+			components: {
+				PageTitle: './src/PageTitle.astro',
+				Sidebar: './src/Sidebar.astro',
+			},
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/The-Green-Alley/docs-platforms' },
 			],
 			sidebar: [
 				{
-					label: 'TGA Bots',
+					label: 'Discord Bots',
 					items: [
 						{ label: 'Bắt đầu', slug: 'tga-bots/bat-dau' },
 						{ label: 'Cấp độ và hồ sơ', slug: 'tga-bots/cap-do-va-ho-so' },

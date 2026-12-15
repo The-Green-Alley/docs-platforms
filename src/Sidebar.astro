@@ -1,0 +1,247 @@
+---
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+import { Icon } from '@astrojs/starlight/components';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+
+type SidebarEntry = StarlightRouteData['sidebar'][number];
+
+interface Props {
+	sublist?: SidebarEntry[];
+	nested?: boolean;
+}
+
+const { sublist = Astro.locals.starlightRoute.sidebar, nested = false } = Astro.props;
+
+const groupHasCurrent = (entry: SidebarEntry): boolean => {
+	if (entry.type === 'link') return entry.isCurrent;
+	return entry.entries.some(groupHasCurrent);
+};
+
+const groupIcon = (label: string) => {
+	if (/bot/i.test(label)) return 'discord';
+	if (/guide/i.test(label)) return 'open-book';
+	return 'document';
+};
+---
+
+<SidebarPersister>
+	<nav class="custom-sidebar" aria-label="Tài liệu">
+		<ul class:list={{ 'sidebar-list': true, 'sidebar-list--nested': nested }}>
+			{sublist.map((entry) => (
+				<li>
+					{entry.type === 'link' ? (
+						<a
+							href={entry.href}
+							aria-current={entry.isCurrent ? 'page' : undefined}
+							class:list={['sidebar-link', entry.attrs.class]}
+							{...entry.attrs}
+						>
+							<span class="sidebar-link-icon" aria-hidden="true"><Icon name="document" /></span>
+							<span class="sidebar-link-label">{entry.label}</span>
+							{entry.isCurrent && <span class="sidebar-active-dot" aria-hidden="true"></span>}
+						</a>
+					) : (
+						<details open={groupHasCurrent(entry) || !entry.collapsed}>
+							<summary>
+								<span class="sidebar-group-icon" aria-hidden="true">
+									<Icon name={groupIcon(entry.label)} />
+								</span>
+								<span class="sidebar-group-label">{entry.label}</span>
+								<span class="sidebar-group-count">{entry.entries.length}</span>
+								<Icon name="right-caret" class="sidebar-caret" />
+							</summary>
+							<div class="sidebar-group-content">
+								<Astro.self sublist={entry.entries} nested />
+							</div>
+						</details>
+					)}
+				</li>
+			))}
+		</ul>
+	</nav>
+</SidebarPersister>
+
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+
+<style>
+	.custom-sidebar {
+		padding-block: 0.25rem 1.25rem;
+	}
+
+	.sidebar-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.sidebar-list > li + li {
+		margin-top: 0.65rem;
+	}
+
+	.sidebar-list--nested {
+		padding: 0.45rem 0 0.25rem 0.85rem;
+	}
+
+	.sidebar-list--nested > li + li {
+		margin-top: 0.15rem;
+	}
+
+	details {
+		border: 1px solid transparent;
+		border-radius: 0.75rem;
+		transition: border-color 160ms ease, background 160ms ease;
+	}
+
+	details[open] {
+		border-color: color-mix(in srgb, var(--sl-color-gray-5) 72%, transparent);
+		background: color-mix(in srgb, var(--sl-color-bg-sidebar) 72%, var(--sl-color-bg));
+	}
+
+	summary {
+		display: grid;
+		grid-template-columns: 2rem minmax(0, 1fr) auto 1rem;
+		align-items: center;
+		gap: 0.55rem;
+		min-height: 3rem;
+		padding: 0.35rem 0.55rem;
+		border-radius: 0.65rem;
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-sm);
+		font-weight: 700;
+		cursor: pointer;
+		list-style: none;
+		user-select: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:hover {
+		background: var(--sl-color-gray-6);
+	}
+
+	.sidebar-group-icon {
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid color-mix(in srgb, var(--sl-color-accent) 42%, transparent);
+		border-radius: 0.55rem;
+		background: color-mix(in srgb, var(--sl-color-accent) 13%, transparent);
+		color: var(--sl-color-accent-high);
+	}
+
+	.sidebar-group-icon :global(svg) {
+		width: 1rem;
+	}
+
+	.sidebar-group-label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.sidebar-group-count {
+		display: grid;
+		place-items: center;
+		min-width: 1.35rem;
+		height: 1.35rem;
+		padding-inline: 0.25rem;
+		border-radius: 999px;
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-gray-2);
+		font-size: 0.68rem;
+		font-weight: 700;
+	}
+
+	.sidebar-caret {
+		width: 1rem;
+		transition: transform 160ms ease;
+	}
+
+	details[open] > summary .sidebar-caret {
+		transform: rotate(90deg);
+	}
+
+	.sidebar-group-content {
+		position: relative;
+	}
+
+	.sidebar-group-content::before {
+		position: absolute;
+		top: 0.2rem;
+		bottom: 0.55rem;
+		left: 1.25rem;
+		width: 1px;
+		background: var(--sl-color-gray-5);
+		content: '';
+	}
+
+	.sidebar-link {
+		position: relative;
+		display: grid;
+		grid-template-columns: 1.15rem minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.55rem;
+		min-height: 2.35rem;
+		padding: 0.45rem 0.7rem;
+		border-radius: 0.55rem;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		font-weight: 550;
+		text-decoration: none;
+		transition: color 140ms ease, background 140ms ease, transform 140ms ease;
+	}
+
+	.sidebar-link:hover,
+	.sidebar-link:focus-visible {
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+		transform: translateX(2px);
+	}
+
+	.sidebar-link-icon {
+		display: grid;
+		place-items: center;
+		color: var(--sl-color-gray-3);
+	}
+
+	.sidebar-link-icon :global(svg) {
+		width: 0.9rem;
+	}
+
+	.sidebar-link-label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.sidebar-link[aria-current='page'] {
+		background: linear-gradient(90deg, var(--sl-color-accent), var(--sl-color-accent-high));
+		box-shadow: 0 0.45rem 1.2rem color-mix(in srgb, var(--sl-color-accent) 24%, transparent);
+		color: #ffffff;
+		font-weight: 700;
+	}
+
+	.sidebar-link[aria-current='page'] .sidebar-link-icon {
+		color: #ffffff;
+	}
+
+	.sidebar-active-dot {
+		width: 0.38rem;
+		height: 0.38rem;
+		border-radius: 999px;
+		background: #ffffff;
+		box-shadow: 0 0 0 3px rgb(255 255 255 / 18%);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		details,
+		.sidebar-caret,
+		.sidebar-link {
+			transition: none;
+		}
+	}
+</style>

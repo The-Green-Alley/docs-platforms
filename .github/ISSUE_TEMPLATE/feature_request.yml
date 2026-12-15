@@ -1,0 +1,41 @@
+name: Feature Request
+description: Suggest a feature or improvement.
+title: "[Feature]: "
+labels:
+  - enhancement
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an idea to improve The Green Alley Docs.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this feature solve?
+      placeholder: Describe the problem...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe your suggested feature.
+      placeholder: I would like to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      placeholder: Describe alternative solutions...
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Context
+      placeholder: Screenshots, examples, or references...
