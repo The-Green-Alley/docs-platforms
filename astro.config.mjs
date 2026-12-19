@@ -5,10 +5,10 @@ import starlight from '@astrojs/starlight';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://the-green-alley.github.io',
-	base: '/docs-platforms',
+	base: '/docs-platforms/',
 	integrations: [
 		starlight({
-			title: '',
+			title: 'The Green Alley Docs',
 			logo: { src: './src/assets/logotga1.png', alt: 'TGA Docs' },
 			customCss: ['./src/home.css'],
 			components: {
@@ -19,6 +19,13 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/The-Green-Alley/docs-platforms' },
 			],
 			sidebar: [
+				{
+					label: 'Website & Apps',
+					items: [
+						{ label: 'Mở đầu', slug: 'app/website/modau' },
+						{ label: 'Voice Chats', slug: 'app/website/voice-room' },
+					],
+				},
 				{
 					label: 'Discord Bots',
 					items: [
@@ -36,12 +43,26 @@ export default defineConfig({
 					label: 'Guides',
 					items: [
 						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
+						{ label: 'Home Guides', slug: 'guides/example' },
+					],
+				},
+				{
+					label: 'API & Developer',
+					items: [
+						{ label: 'API Overview', slug: 'api-and-developer/api-overview' },
+						{ label: 'Authentication', slug: 'api-and-developer/authentication' },
+						{ label: 'Rate Limits', slug: 'api-and-developer/rate-limits' },
+						{ label: 'Errors', slug: 'api-and-developer/errors' },
+						{ label: 'Webhooks', slug: 'api-and-developer/webhooks' },
 					],
 				},
 				{
 					label: 'Reference',
-					items: [{ autogenerate: { directory: 'reference' } }],
+					items: [
+						{ label: 'Changelog', slug: 'reference/changelog' },
+						{ label: 'Roadmap', slug: 'reference/roadmap' },
+						{ label: 'FAQ', slug: 'reference/faq' },
+					],
 				},
 			],
 		}),

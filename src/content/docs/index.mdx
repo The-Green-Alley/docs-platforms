@@ -1,59 +1,83 @@
 ---
 title: TGA Docs
 description: Hướng dẫn sử dụng bot và các tính năng trong server TGA.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+template: splash # Xoá hoặc comment dòng này để hiện sidebar cho trang.
 hero:
-  tagline: Tất cả hướng dẫn sử dụng TGA Bots, gọn trong một nơi.
+  tagline: Mọi hướng dẫn & tài liệu trong hệ sinh thái đều ở đây
   image:
     file: ../../assets/caomap.png
     alt: Cáo linh vật TGA Bots
   actions:
     - text: Bắt đầu sử dụng
-      link: /tga-bots/bat-dau/
+      link: /tga-bots/welcome/bat-dau
       icon: right-arrow
 ---
 
 import HomeSearch from '../../HomeSearch.astro';
+import { BookOpen, Braces, Coins, Info, PawPrint, Rocket, Terminal, UserRound } from '@lucide/astro';
 
 export const docsPath = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/tga-bots/`;
 
 <section class="home-search-section" aria-labelledby="home-search-title">
 	<div>
-		<p class="section-kicker">TRUNG TÂM TÀI LIỆU</p>
 		<h2 id="home-search-title">Bạn đang cần tìm gì?</h2>
-		<p>Tìm lệnh, tính năng hoặc hướng dẫn của bot.</p>
+		<p>Gõ tên lệnh, tính năng hoặc chủ đề để tới thẳng hướng dẫn.</p>
 	</div>
-	<HomeSearch />
+	<div class="home-search-box">
+		<HomeSearch />
+	</div>
 </section>
 
-<section class="featured-docs" aria-labelledby="featured-docs-title">
-	<div class="featured-heading">
+<section class="docs-hub" aria-labelledby="docs-hub-title">
+	<div class="docs-hub-head">
 		<div>
-			<p class="section-kicker">ĐỌC NHANH</p>
-			<h2 id="featured-docs-title">Tài liệu nổi bật</h2>
+			<h2 id="docs-hub-title">Chủ đề phổ biến</h2>
+			<p>Chọn một mục để đọc ngay.</p>
 		</div>
-		<a class="all-docs-link" href={`${docsPath}bat-dau/`}>Xem tài liệu <span aria-hidden="true">→</span></a>
+		<a class="docs-hub-all" href={`${docsPath}bat-dau/`}>
+			<BookOpen size={18} strokeWidth={2} aria-hidden="true" />
+			Xem toàn bộ tài liệu
+		</a>
 	</div>
-	<div class="featured-doc-grid">
-		<a class="featured-doc" href={`${docsPath}bat-dau/`}>
-			<span class="doc-number">01 / BẮT ĐẦU</span>
+
+	<div class="docs-grid">
+		<a class="doc-link doc-link--lead" href={`${docsPath}bat-dau/`}>
+			<span class="doc-icon"><Rocket size={26} strokeWidth={1.75} aria-hidden="true" /></span>
+			<span class="doc-tag">Bắt đầu</span>
 			<h3>Làm quen với bot</h3>
-			<p>Cách gọi lệnh, cú pháp và những điều cần biết trước khi sử dụng.</p>
+			<p>Mới dùng TGA Bots? Đọc mục này trước để biết cách gọi lệnh và dùng đúng cú pháp.</p>
+			<ul class="doc-points" aria-label="Nội dung chính">
+				<li><Terminal size={14} aria-hidden="true" /> Gọi lệnh</li>
+				<li><Braces size={14} aria-hidden="true" /> Cú pháp</li>
+				<li><Info size={14} aria-hidden="true" /> Lưu ý trước khi dùng</li>
+			</ul>
 		</a>
-		<a class="featured-doc" href={`${docsPath}coin-va-nhiem-vu/`}>
-			<span class="doc-number">02 / KINH TẾ</span>
-			<h3>Coin và nhiệm vụ</h3>
-			<p>Điểm danh, làm nhiệm vụ, nhận coin và chuyển tiền.</p>
+
+		<a class="doc-link doc-link--eco" href={`${docsPath}coin-va-nhiem-vu/`}>
+			<span class="doc-icon"><Coins size={22} strokeWidth={1.75} aria-hidden="true" /></span>
+			<div class="doc-body">
+				<span class="doc-tag">Kinh tế</span>
+				<h3>Coin và nhiệm vụ</h3>
+				<p>Điểm danh, làm nhiệm vụ, nhận coin và chuyển tiền.</p>
+			</div>
 		</a>
-		<a class="featured-doc" href={`${docsPath}cap-do-va-ho-so/`}>
-			<span class="doc-number">03 / HỒ SƠ</span>
-			<h3>Cấp độ và hồ sơ</h3>
-			<p>Theo dõi XP, thứ hạng và tùy chỉnh hồ sơ của bạn.</p>
+
+		<a class="doc-link doc-link--profile" href={`${docsPath}cap-do-va-ho-so/`}>
+			<span class="doc-icon"><UserRound size={22} strokeWidth={1.75} aria-hidden="true" /></span>
+			<div class="doc-body">
+				<span class="doc-tag">Hồ sơ</span>
+				<h3>Cấp độ và hồ sơ</h3>
+				<p>Theo dõi XP, thứ hạng và tùy chỉnh hồ sơ của bạn.</p>
+			</div>
 		</a>
-		<a class="featured-doc" href={`${docsPath}cua-hang-va-thu-cung/`}>
-			<span class="doc-number">04 / CỬA HÀNG</span>
-			<h3>Thú cưng và vật phẩm</h3>
-			<p>Khám phá cửa hàng, nhận nuôi và chăm sóc thú cưng.</p>
+
+		<a class="doc-link doc-link--shop" href={`${docsPath}cua-hang-va-thu-cung/`}>
+			<span class="doc-icon"><PawPrint size={22} strokeWidth={1.75} aria-hidden="true" /></span>
+			<div class="doc-body">
+				<span class="doc-tag">Cửa hàng</span>
+				<h3>Thú cưng và vật phẩm</h3>
+				<p>Khám phá cửa hàng, nhận nuôi và chăm sóc thú cưng.</p>
+			</div>
 		</a>
 	</div>
 </section>
