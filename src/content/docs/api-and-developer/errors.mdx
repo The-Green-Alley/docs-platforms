@@ -3,34 +3,6 @@ title: Errors
 description: Giải thích cấu trúc phản hồi lỗi và cách xử lý lỗi khi sử dụng API.
 ---
 
-# Errors
-
-Trong quá trình sử dụng API, request có thể gặp lỗi do xác thực, quyền truy cập, dữ liệu đầu vào hoặc sự cố xử lý.
-
-The Green Alley API cung cấp thông tin lỗi dưới dạng JSON để ứng dụng có thể xác định và xử lý vấn đề.
-
-## Error Response
-
-Cấu trúc phản hồi lỗi được ghi nhận:
-
-\`\`\`json
-{
-  "error": {
-    "code": "ERROR_CODE",
-    "message": "Error description",
-    "request_id": "REQUEST_ID"
-  }
-}
-\`\`\`
-
-## Response Fields
-
-| Field | Description |
-| --- | --- |
-| `error.code` | Mã định danh lỗi |
-| `error.message` | Nội dung mô tả lỗi |
-| `error.request_id` | ID của request liên quan đến lỗi |
-
 ## Handling Errors
 
 Khi nhận được phản hồi lỗi, ứng dụng nên:
@@ -44,16 +16,16 @@ Khi nhận được phản hồi lỗi, ứng dụng nên:
 
 Đối với các request sử dụng Server-Sent Events (SSE), hệ thống có thể gửi sự kiện:
 
-\`\`\`
+```text
 event: error
 data: {"error": {...}}
-\`\`\`
+```
 
 Ứng dụng cần theo dõi sự kiện `error` trong quá trình nhận dữ liệu streaming.
 
 ## Error Handling Example
 
-\`\`\`javascript
+```javascript
 async function handleAPIResponse(response) {
   const data = await response.json();
 
@@ -71,7 +43,7 @@ async function handleAPIResponse(response) {
 
   return data;
 }
-\`\`\`
+```
 
 ## Related Documentation
 
