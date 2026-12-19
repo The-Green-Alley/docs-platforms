@@ -1,0 +1,196 @@
+/* =====================================================================
+   Giao diện TGA Docs – theme chung cho toàn site (mọi trang).
+   Nạp TRƯỚC file CSS trang chủ trong customCss.
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+/* ---------- Token: tối (mặc định) ---------- */
+:root {
+	--sl-font: 'Be Vietnam Pro', system-ui, sans-serif;
+
+	--sl-color-white: #f2f3f5;
+	--sl-color-gray-1: #dbdee1;
+	--sl-color-gray-2: #b5bac1;
+	--sl-color-gray-3: #949ba4;
+	--sl-color-gray-4: #6d7078;
+	--sl-color-gray-5: #3a3c43;
+	--sl-color-gray-6: #2e3035;
+	--sl-color-gray-7: #26272b;
+	--sl-color-black: #1e1f22;
+
+	--sl-color-bg: #232428;
+	--sl-color-bg-nav: #26272c;
+	--sl-color-bg-sidebar: #1e1f22;
+	--sl-color-hairline: #34363c;
+	--sl-color-hairline-light: #34363c;
+	--sl-color-hairline-shade: #34363c;
+
+	--sl-color-accent-low: #262a5e;
+	--sl-color-accent: #5865f2;
+	--sl-color-accent-high: #a5adff;
+	--sl-color-text-accent: #8c95ff;
+
+	--dd-link: #8c95ff;
+	--dd-row1: 4.25rem; /* hàng logo + tìm kiếm */
+	--dd-row2: 3.1rem;  /* hàng tab chuyên mục */
+
+	--sl-nav-height: calc(var(--dd-row1) + var(--dd-row2));
+	--sl-nav-pad-x: 0rem;
+	--sl-nav-pad-y: 0rem;
+	--sl-sidebar-width: 18.5rem;
+	--sl-content-width: 50rem;
+	--sl-text-h1: clamp(2rem, 4.2vw, 2.6rem);
+}
+
+/* ---------- Token: sáng ---------- */
+:root[data-theme='light'] {
+	--sl-color-white: #060607;
+	--sl-color-gray-1: #2e3035;
+	--sl-color-gray-2: #4e5058;
+	--sl-color-gray-3: #6d6f78;
+	--sl-color-gray-4: #8e9099;
+	--sl-color-gray-5: #d4d7dc;
+	--sl-color-gray-6: #e6e8eb;
+	--sl-color-gray-7: #f2f3f5;
+	--sl-color-black: #ffffff;
+
+	--sl-color-bg: #ffffff;
+	--sl-color-bg-nav: #ffffff;
+	--sl-color-bg-sidebar: #f7f8fa;
+	--sl-color-hairline: #e3e5e8;
+	--sl-color-hairline-light: #e3e5e8;
+	--sl-color-hairline-shade: #e3e5e8;
+
+	--sl-color-accent-low: #e3e6ff;
+	--sl-color-accent: #4752c4;
+	--sl-color-accent-high: #3c45a5;
+	--sl-color-text-accent: #4752c4;
+	--dd-link: #4752c4;
+}
+
+/* Header nằm đè lên 2 hàng nên cần chiều cao cố định */
+:root { scroll-padding-top: calc(var(--sl-nav-height) + 1rem); }
+
+@media (max-width: 49.99rem) {
+	:root { --dd-row1: 3.5rem; --dd-row2: 2.9rem; }
+}
+
+/* ---------- Thân trang ---------- */
+.sl-markdown-content :is(h2, h3, h4) { letter-spacing: -0.015em; font-weight: 700; }
+.sl-markdown-content a:not(:where(.not-content *)) { color: var(--dd-link); text-underline-offset: 0.18em; }
+.sl-markdown-content code:not(:where(.not-content *)) { border-radius: 0.35rem; }
+
+.sidebar-pane {
+	border-inline-end: 1px solid var(--sl-color-hairline) !important;
+}
+
+/* Thanh cuộn mảnh, giống hình */
+html { scrollbar-color: #4a4d55 transparent; scrollbar-width: thin; }
+
+/* ---------- Header ---------- */
+.dd-header {
+	display: flex;
+	flex-direction: column;
+	height: var(--sl-nav-height);
+	background:
+		radial-gradient(60rem 14rem at 50% -6rem, color-mix(in srgb, var(--sl-color-accent) 14%, transparent), transparent 70%),
+		var(--sl-color-bg-nav);
+	border-bottom: 1px solid var(--sl-color-hairline);
+}
+
+.dd-top {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) minmax(0, 1fr);
+	align-items: center;
+	gap: 1.5rem;
+	height: var(--dd-row1);
+	padding-inline: 2rem;
+}
+
+.dd-brand { display: flex; min-width: 0; }
+.dd-brand :where(a) {
+	font-size: 1.05rem;
+	font-weight: 800;
+	letter-spacing: -0.005em;
+	text-transform: uppercase;
+	color: var(--sl-color-white);
+}
+
+.dd-aux { display: flex; align-items: center; justify-content: flex-end; gap: 1.75rem; }
+.dd-aux a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.2rem;
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+	text-decoration: none;
+}
+.dd-aux a:hover { color: var(--sl-color-white); }
+.dd-aux a.is-primary { color: var(--dd-link); font-weight: 600; }
+
+/* Ô tìm kiếm dạng viên thuốc, bo như hình */
+.dd-search site-search { display: block; width: 100%; }
+.dd-search site-search button[data-open-modal] {
+	width: 100%;
+	max-width: none;
+	min-height: 2.6rem;
+	padding-inline: 1rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.75rem;
+	background: color-mix(in srgb, var(--sl-color-black) 55%, transparent);
+	color: var(--sl-color-gray-2);
+	font-weight: 500;
+	transition: border-color 150ms ease;
+}
+.dd-search site-search button[data-open-modal]:hover { border-color: var(--sl-color-gray-4); }
+.dd-search site-search button[data-open-modal] kbd {
+	color: var(--sl-color-gray-2);
+	font-family: inherit;
+	font-weight: 700;
+}
+
+/* Hàng tab */
+.dd-tabs {
+	display: flex;
+	align-items: stretch;
+	gap: 0.25rem;
+	height: var(--dd-row2);
+	padding-inline: 2rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.dd-tabs::-webkit-scrollbar { display: none; }
+
+.dd-tab {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding-inline: 0.85rem;
+	color: var(--sl-color-gray-2);
+	font-size: 0.95rem;
+	font-weight: 500;
+	white-space: nowrap;
+	text-decoration: none;
+}
+.dd-tab:hover { color: var(--sl-color-white); }
+.dd-tab[aria-current='page'] { color: var(--sl-color-white); font-weight: 700; }
+.dd-tab[aria-current='page']::after {
+	content: '';
+	position: absolute;
+	inset-inline: 0.85rem;
+	bottom: -1px;
+	height: 2px;
+	border-radius: 2px 2px 0 0;
+	background: var(--dd-link);
+}
+.dd-tab:focus-visible,
+.dd-aux a:focus-visible { outline: 2px solid var(--dd-link); outline-offset: -2px; border-radius: 0.4rem; }
+
+@media (max-width: 49.99rem) {
+	.dd-top { grid-template-columns: 1fr auto; gap: 0.75rem; padding-inline: 1rem; }
+	.dd-aux { display: none; }
+	.dd-tabs { padding-inline: 0.65rem; }
+	.dd-search site-search { width: auto; }
+}

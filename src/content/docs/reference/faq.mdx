@@ -1,0 +1,80 @@
+---
+title: FAQ
+description: Những câu hỏi thường gặp về The Green Alley, nền tảng và dịch vụ.
+---
+
+# Frequently Asked Questions
+
+Tổng hợp những câu hỏi thường gặp nhằm giúp người dùng hiểu rõ hơn về The Green Alley và các dịch vụ liên quan.
+
+## General
+
+### The Green Alley là gì?
+
+The Green Alley là một cộng đồng giải trí, kết nối bạn bè và tổ chức các hoạt động tương tác trực tuyến.
+
+### Tôi có thể tham gia The Green Alley ở đâu?
+
+Bạn có thể tham gia cộng đồng thông qua Discord:
+
+[discord.gg/VmM4B6rm8c](https://discord.gg/VmM4B6rm8c)
+
+## API & Developer
+
+### The Green Alley có cung cấp API không?
+
+Có. The Green Alley có hệ thống API với các endpoint phục vụ việc truy xuất thông tin mô hình, nhà cung cấp, hội thoại AI và thống kê sử dụng.
+
+### API có yêu cầu xác thực không?
+
+Có. Các endpoint thuộc `/api/v1/*` yêu cầu API Key thông qua HTTP Authorization Header.
+
+### Làm thế nào để xác thực API?
+
+Sử dụng Bearer Authentication:
+
+\`\`\`http
+Authorization: Bearer YOUR_API_KEY
+\`\`\`
+
+### API có hỗ trợ AI Chat Completions không?
+
+Có. Endpoint:
+
+\`\`\`http
+POST /api/v1/chat/completions
+\`\`\`
+
+Yêu cầu API Key có quyền `completions:write` hoặc Admin.
+
+### API có hỗ trợ Streaming không?
+
+Có. Chat Completions hỗ trợ Server-Sent Events (SSE), với các sự kiện `chunk` và `error`.
+
+### Tôi có thể sử dụng API Key ở frontend không?
+
+Không nên. API Key nên được lưu trữ và sử dụng ở backend để tránh bị lộ thông tin xác thực.
+
+### Tôi có thể xem danh sách mô hình AI không?
+
+Có. Sử dụng endpoint:
+
+\`\`\`http
+GET /api/v1/models
+\`\`\`
+
+### Tôi có thể xem thống kê sử dụng API không?
+
+Có. Endpoint thống kê sử dụng:
+
+\`\`\`http
+GET /api/v1/usage?period=YYYY-MM
+\`\`\`
+
+### Tôi phải làm gì khi API trả về lỗi?
+
+Kiểm tra HTTP status code và thông tin trong đối tượng `error`, đặc biệt là `code`, `message` và `request_id`.
+
+## Support
+
+Nếu cần hỗ trợ về các dịch vụ của The Green Alley, hãy liên hệ thông qua các kênh cộng đồng chính thức.

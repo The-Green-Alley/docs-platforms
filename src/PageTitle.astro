@@ -1,198 +1,174 @@
 ---
-import { Icon } from '@astrojs/starlight/components';
+/* Tiêu đề trang: nhãn mục (lấy từ nhóm sidebar) + H1 + mô tả + nút "Sao chép trang". */
+import { Clipboard, ChevronDown, FileText } from '@lucide/astro';
 
-const title = Astro.locals.starlightRoute.entry.data.title;
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const title = entry.data.title;
+const description = entry.data.description;
 const markdownHref = `${Astro.url.pathname.replace(/\/$/, '')}.md`;
+
+type Item = (typeof sidebar)[number];
+const hasCurrent = (e: Item): boolean =>
+	e.type === 'link' ? e.isCurrent : e.entries.some(hasCurrent);
+const section = sidebar.find((e) => e.type === 'group' && hasCurrent(e))?.label;
 ---
 
-<div class="page-title-row">
-	<div class="page-heading">
-		<span class="page-heading-icon" aria-hidden="true"><Icon name="document" /></span>
-		<h1 id="_top">{title}</h1>
-	</div>
+{section && <p class="eyebrow">{section}</p>}
 
-	<details class="copy-page-menu">
-		<summary>
-			<Icon name="add-document" />
-			<span>Copy page</span>
-			<Icon name="down-caret" />
-		</summary>
-		<div class="copy-page-dropdown">
-			<button type="button" data-copy-page>
-				<Icon name="add-document" />
-				<span>Copy page</span>
-			</button>
-			<a href={markdownHref} target="_blank" rel="noreferrer">
-				<Icon name="mdx" />
-				<span>View as Markdown</span>
-			</a>
-		</div>
-	</details>
+<div class="title-row">
+	<h1 id="_top">{title}</h1>
+
+	<div class="copy-split">
+		<button type="button" class="copy-main" data-copy-page>
+			<Clipboard size={16} strokeWidth={2} aria-hidden="true" />
+			<span data-copy-label>Sao chép trang</span>
+		</button>
+		<details class="copy-more">
+			<summary aria-label="Thêm tuỳ chọn"><ChevronDown size={16} strokeWidth={2} aria-hidden="true" /></summary>
+			<div class="copy-menu">
+				<a href={markdownHref} target="_blank" rel="noreferrer">
+					<FileText size={16} strokeWidth={2} aria-hidden="true" />
+					<span>Xem dạng Markdown</span>
+				</a>
+			</div>
+		</details>
+	</div>
 </div>
 
-<p class="copy-page-status" aria-live="polite" data-copy-status></p>
+{description && <p class="lede">{description}</p>}
+<p class="sr-only" aria-live="polite" data-copy-status></p>
 
 <script>
-	const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-page]');
-	const copyStatus = document.querySelector<HTMLElement>('[data-copy-status]');
-	const copyMenu = document.querySelector<HTMLDetailsElement>('.copy-page-menu');
+	const btn = document.querySelector<HTMLButtonElement>('[data-copy-page]');
+	const label = document.querySelector<HTMLElement>('[data-copy-label]');
+	const status = document.querySelector<HTMLElement>('[data-copy-status]');
+	const menu = document.querySelector<HTMLDetailsElement>('.copy-more');
 
-	copyButton?.addEventListener('click', async () => {
+	const flash = (text: string) => {
+		if (!label) return;
+		const original = label.textContent;
+		label.textContent = text;
+		if (status) status.textContent = text;
+		setTimeout(() => { label.textContent = original; }, 1800);
+	};
+
+	btn?.addEventListener('click', async () => {
 		try {
-			const markdownUrl = `${window.location.pathname.replace(/\/$/, '')}.md`;
-			const response = await fetch(markdownUrl);
-			if (!response.ok) throw new Error('Unable to load Markdown');
-
-			await navigator.clipboard.writeText(await response.text());
-			if (copyStatus) copyStatus.textContent = 'Đã sao chép Markdown';
-			copyMenu?.removeAttribute('open');
+			const url = `${window.location.pathname.replace(/\/$/, '')}.md`;
+			const res = await fetch(url);
+			if (!res.ok) throw new Error('md');
+			await navigator.clipboard.writeText(await res.text());
+			flash('Đã sao chép');
 		} catch {
-			if (copyStatus) copyStatus.textContent = 'Không thể sao chép trang';
+			flash('Không thể sao chép');
 		}
 	});
 
-	document.addEventListener('click', (event) => {
-		if (copyMenu?.open && event.target instanceof Node && !copyMenu.contains(event.target)) {
-			copyMenu.removeAttribute('open');
-		}
+	document.addEventListener('click', (e) => {
+		if (menu?.open && e.target instanceof Node && !menu.contains(e.target)) menu.removeAttribute('open');
 	});
 </script>
 
 <style>
-	.page-title-row {
+	.eyebrow {
+		margin: 2.25rem 0 0.4rem;
+		color: var(--sl-color-gray-2);
+		font-size: 0.95rem;
+		font-weight: 500;
+	}
+
+	.title-row {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		justify-content: space-between;
 		gap: 1rem;
-		margin-top: 1rem;
 	}
 
-	.page-heading {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		min-width: 0;
-	}
-
-	.page-heading-icon {
-		display: grid;
-		flex: 0 0 auto;
-		place-items: center;
-		width: 2.25rem;
-		height: 2.25rem;
-		border: 1px solid color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
-		border-radius: 0.55rem;
-		background: var(--sl-color-accent-low);
-		color: var(--sl-color-accent-high);
-	}
-
-	.page-heading-icon :global(svg) {
-		width: 1.15rem;
-	}
-
-	.page-title-row h1 {
+	h1 {
 		margin: 0;
-		font-size: var(--sl-text-h1);
-		line-height: var(--sl-line-height-headings);
-		font-weight: 700;
 		color: var(--sl-color-white);
+		font-size: var(--sl-text-h1);
+		font-weight: 700;
+		line-height: 1.12;
+		letter-spacing: -0.025em;
 	}
 
-	.copy-page-menu {
+	.lede {
+		margin: 0.9rem 0 0;
+		max-width: 42rem;
+		color: var(--sl-color-gray-2);
+		font-size: 1.15rem;
+		line-height: 1.6;
+	}
+
+	/* Nút tách đôi: [ Sao chép trang | ⌄ ] */
+	.copy-split {
 		position: relative;
+		display: flex;
 		flex: 0 0 auto;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.85rem;
+		background: color-mix(in srgb, var(--sl-color-black) 50%, transparent);
 	}
 
-	.copy-page-menu summary {
+	.copy-main,
+	.copy-more summary {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.45rem;
-		min-height: 2.25rem;
-		padding: 0.45rem 0.7rem;
-		border: 1px solid var(--sl-color-gray-5);
-		border-radius: 0.55rem;
-		background: var(--sl-color-bg-sidebar);
-		color: var(--sl-color-gray-2);
-		font-size: var(--sl-text-sm);
-		font-weight: 700;
+		gap: 0.5rem;
+		height: 2.5rem;
+		border: 0;
+		background: transparent;
+		color: var(--sl-color-gray-1);
+		font: inherit;
+		font-size: 0.9rem;
+		font-weight: 600;
 		cursor: pointer;
+	}
+	.copy-main { padding-inline: 0.95rem 0.8rem; border-radius: 0.85rem 0 0 0.85rem; }
+	.copy-more summary {
+		justify-content: center;
+		width: 2.3rem;
+		border-inline-start: 1px solid var(--sl-color-gray-5);
+		border-radius: 0 0.85rem 0.85rem 0;
 		list-style: none;
 	}
+	.copy-more summary::-webkit-details-marker { display: none; }
+	.copy-main:hover,
+	.copy-more summary:hover,
+	.copy-more[open] summary { background: var(--sl-color-gray-6); color: var(--sl-color-white); }
+	.copy-main:focus-visible,
+	.copy-more summary:focus-visible { outline: 2px solid var(--dd-link); outline-offset: -2px; }
+	.copy-more[open] summary :global(svg) { transform: rotate(180deg); }
 
-	.copy-page-menu summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.copy-page-menu summary:hover,
-	.copy-page-menu[open] summary {
-		border-color: var(--sl-color-accent);
-		color: var(--sl-color-white);
-	}
-
-	.copy-page-menu summary :global(svg:last-child) {
-		width: 0.75rem;
-		transition: transform 160ms ease;
-	}
-
-	.copy-page-menu[open] summary :global(svg:last-child) {
-		transform: rotate(180deg);
-	}
-
-	.copy-page-dropdown {
+	.copy-menu {
 		position: absolute;
 		z-index: 20;
-		top: calc(100% + 0.35rem);
+		top: calc(100% + 0.4rem);
 		right: 0;
-		width: 13.5rem;
+		width: 14.5rem;
 		padding: 0.35rem;
 		border: 1px solid var(--sl-color-gray-5);
-		border-radius: 0.65rem;
+		border-radius: 0.75rem;
 		background: var(--sl-color-bg-sidebar);
-		box-shadow: 0 0.75rem 2.5rem rgb(0 0 0 / 35%);
+		box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 35%);
 	}
-
-	.copy-page-dropdown button,
-	.copy-page-dropdown a {
+	.copy-menu a {
 		display: flex;
 		align-items: center;
 		gap: 0.65rem;
-		width: 100%;
-		padding: 0.65rem 0.7rem;
-		border: 0;
-		border-radius: 0.45rem;
-		background: transparent;
-		color: var(--sl-color-gray-2);
-		font: inherit;
-		font-size: var(--sl-text-sm);
-		font-weight: 700;
+		padding: 0.6rem 0.7rem;
+		border-radius: 0.5rem;
+		color: var(--sl-color-gray-1);
+		font-size: 0.9rem;
+		font-weight: 600;
 		text-decoration: none;
-		cursor: pointer;
 	}
+	.copy-menu a:hover { background: var(--sl-color-gray-6); color: var(--sl-color-white); }
 
-	.copy-page-dropdown button:hover,
-	.copy-page-dropdown a:hover {
-		background: var(--sl-color-gray-6);
-		color: var(--sl-color-white);
-	}
-
-	.copy-page-status {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip: rect(0 0 0 0);
-		white-space: nowrap;
-	}
+	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 	@media (max-width: 40rem) {
-		.page-title-row {
-			align-items: flex-start;
-			flex-direction: column;
-		}
-
-		.page-heading-icon {
-			width: 2rem;
-			height: 2rem;
-		}
+		.title-row { flex-direction: column; }
 	}
 </style>

@@ -1,0 +1,45 @@
+---
+title: Rate Limits
+description: Thông tin về giới hạn request và kiểm soát lưu lượng API.
+---
+
+# Rate Limits
+
+Rate Limits là cơ chế kiểm soát số lượng request được gửi đến API trong một khoảng thời gian nhất định.
+
+Cơ chế này giúp bảo vệ hệ thống, hạn chế lưu lượng bất thường và duy trì tính ổn định của dịch vụ.
+
+## Current Policy
+
+Hiện tại, tài liệu công khai chưa xác định các thông số Rate Limits cụ thể.
+
+| Configuration | Status |
+| --- | --- |
+| Request limit | Chưa công bố |
+| Time window | Chưa công bố |
+| Burst limit | Chưa công bố |
+| Rate limit headers | Chưa có thông tin xác nhận |
+
+Không nên giả định một mức giới hạn request cố định khi tích hợp API.
+
+## Recommended Practices
+
+Trong khi sử dụng API, ứng dụng nên:
+
+- Tránh gửi nhiều request trùng lặp.
+- Hạn chế các request không cần thiết.
+- Sử dụng caching khi phù hợp.
+- Thiết lập retry có kiểm soát.
+- Theo dõi phản hồi lỗi từ API.
+
+## Retry Strategy
+
+Khi request thất bại, ứng dụng nên xác định nguyên nhân trước khi thử lại.
+
+Không nên liên tục gửi lại request trong thời gian ngắn vì có thể làm tăng tải hệ thống.
+
+## Related Documentation
+
+- [API Overview](/api-and-developer/api-overview)
+- [Authentication](/api-and-developer/authentication)
+- [Errors](/api-and-developer/errors)

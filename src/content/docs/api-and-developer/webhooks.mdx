@@ -1,0 +1,41 @@
+---
+title: Webhooks
+description: Tổng quan về Webhooks và khả năng tích hợp sự kiện từ The Green Alley.
+---
+
+# Webhooks
+
+Webhooks là cơ chế cho phép một hệ thống gửi thông báo đến một URL bên ngoài khi một sự kiện xảy ra.
+
+Thay vì liên tục gửi request để kiểm tra trạng thái, ứng dụng có thể nhận thông báo thông qua HTTP request.
+
+## Availability
+
+Hiện tại, tài liệu kỹ thuật chưa xác nhận Webhooks đã được triển khai hoặc cung cấp chính thức trong The Green Alley API.
+
+Do đó, chưa có thông tin xác thực về:
+
+- Danh sách sự kiện được hỗ trợ.
+- Cách đăng ký Webhook.
+- Payload của sự kiện.
+- Cơ chế xác thực chữ ký.
+- Chính sách retry.
+- Quy định timeout.
+
+## Integration Considerations
+
+Khi triển khai Webhooks, một hệ thống thường cần xem xét:
+
+- Xác thực nguồn gửi request.
+- Kiểm tra dữ liệu nhận được.
+- Chống xử lý sự kiện trùng lặp.
+- Xử lý timeout và lỗi kết nối.
+- Ghi nhận lịch sử sự kiện.
+
+Các nội dung trên là những lưu ý thiết kế chung, không phải đặc tả Webhooks hiện hành của The Green Alley.
+
+## Related Documentation
+
+- [API Overview](/api-and-developer/api-overview)
+- [Authentication](/api-and-developer/authentication)
+- [Errors](/api-and-developer/errors)

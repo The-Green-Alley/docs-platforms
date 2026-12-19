@@ -1,0 +1,73 @@
+---
+title: Authentication
+description: Hướng dẫn xác thực và quản lý quyền truy cập API của The Green Alley.
+---
+
+# Authentication
+
+The Green Alley API sử dụng **API Key Authentication** để xác minh danh tính ứng dụng và kiểm soát quyền truy cập.
+
+Các request đến endpoint thuộc `/api/v1/*` phải cung cấp API Key hợp lệ.
+
+## Bearer Authentication
+
+API Key được truyền thông qua HTTP Authorization Header với định dạng Bearer.
+
+\`\`\`http
+Authorization: Bearer YOUR_API_KEY
+\`\`\`
+
+### Example
+
+\`\`\`bash
+curl -X GET "YOUR_API_BASE_URL/api/v1/models" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+\`\`\`
+
+`YOUR_API_BASE_URL` là địa chỉ máy chủ API được triển khai.
+
+## Permissions
+
+Mỗi API Key có thể được giới hạn theo quyền truy cập.
+
+| Permission | Description |
+| --- | --- |
+| `completions:write` | Cho phép gửi yêu cầu Chat Completions |
+| Admin | Quyền quản trị hệ thống |
+
+### Chat Completions
+
+Endpoint `/api/v1/chat/completions` yêu cầu một trong hai quyền:
+
+- `completions:write`
+- Admin
+
+Các thao tác quản lý API Key chỉ dành cho Admin.
+
+## API Key Security
+
+Để bảo vệ API Key, hãy tuân thủ các nguyên tắc sau:
+
+- Không công khai API Key trong mã nguồn frontend.
+- Không đưa API Key vào repository công khai.
+- Sử dụng biến môi trường để lưu trữ thông tin xác thực.
+- Không chia sẻ API Key với những ứng dụng hoặc người dùng không đáng tin cậy.
+- Thay thế API Key khi có dấu hiệu bị lộ.
+
+## Best Practices
+
+Nên thực hiện xác thực ở phía server thay vì trình duyệt.
+
+Ví dụ sử dụng biến môi trường:
+
+\`\`\`env
+TGA_API_KEY=your_api_key
+\`\`\`
+
+Sau đó sử dụng API Key trong backend để gửi request đến The Green Alley API.
+
+## Related Documentation
+
+- [API Overview](/api-and-developer/api-overview)
+- [Rate Limits](/api-and-developer/rate-limits)
+- [Errors](/api-and-developer/errors)

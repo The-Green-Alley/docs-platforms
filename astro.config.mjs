@@ -10,7 +10,10 @@ export default defineConfig({
 		starlight({
 			title: 'The Green Alley Docs',
 			logo: { src: './src/assets/logotga1.png', alt: 'TGA Docs' },
-			customCss: ['./src/home.css'],
+			customCss: [
+				'./src/home.css',
+				'./src/tga-docs.css',
+			],
 			components: {
 				PageTitle: './src/PageTitle.astro',
 				Sidebar: './src/Sidebar.astro',
@@ -22,8 +25,8 @@ export default defineConfig({
 				{
 					label: 'Website & Apps',
 					items: [
-						{ label: 'Mở đầu', slug: 'app/website/modau' },
-						{ label: 'Voice Chats', slug: 'app/website/voice-room' },
+						{ label: 'Mở đầu', slug: 'app-website/modau' },
+						{ label: 'Voice Chats', slug: 'app-website/voice-room' },
 					],
 				},
 				{
