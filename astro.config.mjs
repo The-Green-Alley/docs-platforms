@@ -15,6 +15,7 @@ export default defineConfig({
 				'./src/tga-docs.css',
 			],
 			components: {
+				Header: './src/Navbar.astro',
 				PageTitle: './src/PageTitle.astro',
 				Sidebar: './src/Sidebar.astro',
 			},

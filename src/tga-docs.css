@@ -108,12 +108,21 @@ html { scrollbar-color: #4a4d55 transparent; scrollbar-width: thin; }
 }
 
 .dd-brand { display: flex; min-width: 0; }
-.dd-brand :where(a) {
+.dd-header .dd-brand a.site-title {
+	height: 2.5rem;
+	gap: 0.75rem;
+	color: var(--sl-color-white);
 	font-size: 1.05rem;
 	font-weight: 800;
-	letter-spacing: -0.005em;
-	text-transform: uppercase;
-	color: var(--sl-color-white);
+	letter-spacing: -0.01em;
+}
+/* Logo tròn, cao 2.5rem thay vì phình theo chiều cao header */
+.dd-header .dd-brand a.site-title img {
+	width: 2.5rem;
+	height: 2.5rem;
+	flex: 0 0 auto;
+	border-radius: 50%;
+	object-fit: cover;
 }
 
 .dd-aux { display: flex; align-items: center; justify-content: flex-end; gap: 1.75rem; }
@@ -127,6 +136,10 @@ html { scrollbar-color: #4a4d55 transparent; scrollbar-width: thin; }
 	text-decoration: none;
 }
 .dd-aux a:hover { color: var(--sl-color-white); }
+.dd-tools { display: flex; align-items: center; gap: 0.9rem; margin-inline-start: 0.25rem; }
+.dd-tools a { color: var(--sl-color-gray-2); }
+.dd-tools a:hover { color: var(--sl-color-white); }
+.dd-sep { width: 1px; height: 1.4rem; background: var(--sl-color-hairline); }
 .dd-aux a.is-primary { color: var(--dd-link); font-weight: 600; }
 
 /* Ô tìm kiếm dạng viên thuốc, bo như hình */

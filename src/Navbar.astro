@@ -1,0 +1,211 @@
+---
+/* Navbar 2 hàng, tự chứa (style nằm ngay trong file này).
+   Hàng 1: logo + tên | tìm kiếm | GitHub + sáng/tối
+   Hàng 2: tab chuyên mục
+   Gắn vào astro.config.mjs:  components: { Header: './src/Navbar.astro' } */
+import Search from '@astrojs/starlight/components/Search.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import { Globe, Bot, BookText, CodeXml, ListChecks, Monitor, Sun, Moon } from '@lucide/astro';
+import logo from './assets/logotga1.png';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, ''); // "/docs-platforms"
+const siteTitle = Astro.locals.starlightRoute.siteTitle || 'The Green Alley Docs';
+
+/* Mỗi tab = 1 nhóm sidebar. `to` = trang đầu của nhóm, `match` = tiền tố URL. */
+const tabs = [
+	{ label: 'Trang chủ', to: '/', match: '/', exact: true },
+	{ label: 'Website & Apps', to: '/app-website/modau/', match: '/app-website', icon: Globe },
+	{ label: 'Discord Bots', to: '/tga-bots/bat-dau/', match: '/tga-bots', icon: Bot },
+	{ label: 'Guides', to: '/guides/example/', match: '/guides', icon: BookText },
+	{ label: 'API & Developer', to: '/api-and-developer/api-overview/', match: '/api-and-developer', icon: CodeXml },
+	{ label: 'Reference', to: '/reference/changelog/', match: '/reference', icon: ListChecks },
+];
+
+const path = Astro.url.pathname.replace(/\/$/, '');
+const isActive = (t: (typeof tabs)[number]) =>
+	t.exact ? path === base : path.startsWith(`${base}${t.match}`);
+---
+
+<div class="navbar">
+	<div class="top">
+		<a class="brand" href={`${base}/`}>
+			<img src={logo.src} alt="" width="36" height="36" />
+			<span>{siteTitle}</span>
+		</a>
+
+		<div class="search"><Search /></div>
+
+		<div class="tools">
+			<SocialIcons />
+			<span class="sep" aria-hidden="true"></span>
+			<div class="theme" role="group" aria-label="Giao diện">
+				<button type="button" data-theme-set="auto" aria-label="Theo hệ thống"><Monitor size={15} strokeWidth={2} /></button>
+				<button type="button" data-theme-set="light" aria-label="Sáng"><Sun size={15} strokeWidth={2} /></button>
+				<button type="button" data-theme-set="dark" aria-label="Tối"><Moon size={15} strokeWidth={2} /></button>
+			</div>
+		</div>
+	</div>
+
+	<nav class="tabs" aria-label="Chuyên mục">
+		{tabs.map((t) => (
+			<a href={`${base}${t.to}`} class="tab" aria-current={isActive(t) ? 'page' : undefined}>
+				{t.icon && <t.icon size={18} strokeWidth={1.9} aria-hidden="true" />}
+				<span>{t.label}</span>
+			</a>
+		))}
+	</nav>
+</div>
+
+<script>
+	const KEY = 'starlight-theme';
+	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-set]');
+	const stored = () => {
+		try { return localStorage.getItem(KEY) || 'auto'; } catch { return 'auto'; }
+	};
+	const apply = (mode: string) => {
+		const resolved =
+			mode === 'auto'
+				? matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+				: mode;
+		document.documentElement.dataset.theme = resolved;
+		try { localStorage.setItem(KEY, mode === 'auto' ? '' : mode); } catch {}
+		buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === mode)));
+	};
+	buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.themeSet!)));
+	buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === stored())));
+</script>
+
+<style>
+	.navbar {
+		display: flex;
+		flex-direction: column;
+		height: var(--sl-nav-height);
+		border-bottom: 1px solid var(--sl-color-hairline);
+		background:
+			radial-gradient(60rem 14rem at 50% -6rem, color-mix(in srgb, var(--sl-color-accent) 14%, transparent), transparent 70%),
+			var(--sl-color-bg-nav);
+	}
+
+	/* ---------- Hàng 1 ---------- */
+	.top {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 26rem) minmax(0, 1fr);
+		align-items: center;
+		gap: 1.5rem;
+		height: var(--dd-row1);
+		padding-inline: 2rem;
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		min-width: 0;
+		justify-self: start;
+		color: var(--sl-color-white);
+		font-size: 1.05rem;
+		font-weight: 800;
+		letter-spacing: -0.01em;
+		text-decoration: none;
+	}
+	.brand img {
+		flex: 0 0 auto;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 50%;
+		object-fit: cover;
+	}
+	.brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+	/* Ô tìm kiếm (do Starlight render nên phải dùng :global) */
+	.search :global(site-search) { display: block; width: 100%; }
+	.search :global(button[data-open-modal]) {
+		width: 100%;
+		max-width: none;
+		min-height: 2.6rem;
+		padding-inline: 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: color-mix(in srgb, var(--sl-color-black) 55%, transparent);
+		color: var(--sl-color-gray-2);
+		font-weight: 500;
+		transition: border-color 150ms ease;
+	}
+	.search :global(button[data-open-modal]:hover) { border-color: var(--sl-color-gray-4); }
+	.search :global(button[data-open-modal] kbd) { color: var(--sl-color-gray-2); font-family: inherit; font-weight: 700; }
+
+	.tools { display: flex; align-items: center; justify-content: flex-end; gap: 0.9rem; }
+	.tools :global(a) { color: var(--sl-color-gray-2); }
+	.tools :global(a:hover) { color: var(--sl-color-white); }
+	.sep { width: 1px; height: 1.4rem; background: var(--sl-color-hairline); }
+
+	.theme {
+		display: inline-flex;
+		gap: 0.1rem;
+		padding: 0.2rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--sl-color-black) 50%, transparent);
+	}
+	.theme button {
+		display: grid;
+		place-items: center;
+		width: 1.8rem;
+		height: 1.8rem;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		color: var(--sl-color-gray-3);
+		cursor: pointer;
+	}
+	.theme button:hover { color: var(--sl-color-white); }
+	.theme button[aria-pressed='true'] { background: var(--sl-color-gray-5); color: var(--sl-color-white); }
+
+	/* ---------- Hàng 2: tab ---------- */
+	.tabs {
+		display: flex;
+		align-items: stretch;
+		gap: 0.25rem;
+		height: var(--dd-row2);
+		padding-inline: 2rem;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.tabs::-webkit-scrollbar { display: none; }
+
+	.tab {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding-inline: 0.85rem;
+		color: var(--sl-color-gray-2);
+		font-size: 0.95rem;
+		font-weight: 500;
+		white-space: nowrap;
+		text-decoration: none;
+	}
+	.tab:hover { color: var(--sl-color-white); }
+	.tab[aria-current='page'] { color: var(--sl-color-white); font-weight: 700; }
+	.tab[aria-current='page']::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0.85rem;
+		bottom: -1px;
+		height: 2px;
+		border-radius: 2px 2px 0 0;
+		background: var(--dd-link);
+	}
+
+	.brand:focus-visible,
+	.tab:focus-visible,
+	.theme button:focus-visible { outline: 2px solid var(--dd-link); outline-offset: 2px; border-radius: 0.5rem; }
+
+	/* ---------- Di động: bỏ công cụ bên phải (đã có trong menu) ---------- */
+	@media (max-width: 49.99rem) {
+		.top { grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; padding-inline: 1rem; }
+		.tools { display: none; }
+		.search :global(site-search) { width: auto; }
+		.tabs { padding-inline: 0.65rem; }
+	}
+</style>

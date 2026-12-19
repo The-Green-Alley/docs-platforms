@@ -1,8 +1,18 @@
 ---
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
 import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
-import SidebarSublist from './SidebarSublist.astro';
-import { Settings, CodeXml, Users, Monitor, Sun, Moon } from '@lucide/astro';
+import { Settings, CodeXml, Users, ChevronRight } from '@lucide/astro';
+
+type Entry = StarlightRouteData['sidebar'][number];
+
+interface Props {
+	entries?: Entry[];
+	depth?: number;
+	nested?: boolean;
+}
+
+const { entries = Astro.locals.starlightRoute.sidebar, depth = 0, nested = false } = Astro.props;
 
 /* Link nhanh ở đầu sidebar – đổi nhãn / href / icon cho khớp site. */
 const quick = [
@@ -10,57 +20,75 @@ const quick = [
 	{ label: 'Tham chiếu lệnh', href: '/reference/', icon: CodeXml },
 	{ label: 'Cộng đồng', href: 'https://discord.gg/VmM4B6rm8c', icon: Users },
 ];
+
+const hasCurrent = (e: Entry): boolean =>
+	e.type === 'link' ? e.isCurrent : e.entries.some(hasCurrent);
+
+// Bỏ `class` khỏi attrs để không đè class của link.
+const linkAttrs = (attrs: Record<string, unknown>) => {
+	const { class: _omit, ...rest } = attrs;
+	return rest;
+};
 ---
 
-<SidebarPersister>
-	<nav class="dd-sidebar" aria-label="Tài liệu">
-		<ul class="quick">
-			{quick.map((q) => (
-				<li>
-					<a href={q.href}>
-						<q.icon size={20} strokeWidth={1.9} aria-hidden="true" />
-						<span>{q.label}</span>
+{!nested && (
+	<>
+		<SidebarPersister>
+			<nav class="dd-sidebar" aria-label="Tài liệu">
+				<ul class="quick">
+					{quick.map((q) => (
+						<li>
+							<a href={q.href}>
+								<q.icon size={20} strokeWidth={1.9} aria-hidden="true" />
+								<span>{q.label}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+				<Astro.self entries={entries} nested />
+			</nav>
+		</SidebarPersister>
+		<div class="md:sl-hidden"><MobileMenuFooter /></div>
+	</>
+)}
+
+{nested && (
+	<ul class:list={['list', { 'list--root': depth === 0 }]}>
+		{entries.map((entry) => (
+			<li>
+				{entry.type === 'link' ? (
+					<a
+						href={entry.href}
+						class:list={['link', entry.attrs.class]}
+						aria-current={entry.isCurrent ? 'page' : undefined}
+						{...linkAttrs(entry.attrs)}
+					>
+						<span>{entry.label}</span>
+						{entry.badge && <span class="badge">{entry.badge.text}</span>}
 					</a>
-				</li>
-			))}
-		</ul>
-
-		<SidebarSublist entries={Astro.locals.starlightRoute.sidebar} />
-	</nav>
-</SidebarPersister>
-
-<!-- Công tắc giao diện: hệ thống / sáng / tối (chỉ desktop) -->
-<div class="theme-dock">
-	<div class="theme-toggle" role="group" aria-label="Giao diện">
-		<button type="button" data-theme-set="auto" aria-label="Theo hệ thống"><Monitor size={15} strokeWidth={2} /></button>
-		<button type="button" data-theme-set="light" aria-label="Sáng"><Sun size={15} strokeWidth={2} /></button>
-		<button type="button" data-theme-set="dark" aria-label="Tối"><Moon size={15} strokeWidth={2} /></button>
-	</div>
-</div>
-
-<div class="md:sl-hidden"><MobileMenuFooter /></div>
-
-<script>
-	const KEY = 'starlight-theme';
-	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-set]');
-	const stored = () => {
-		try { return localStorage.getItem(KEY) || 'auto'; } catch { return 'auto'; }
-	};
-	const apply = (mode: string) => {
-		const resolved =
-			mode === 'auto'
-				? matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-				: mode;
-		document.documentElement.dataset.theme = resolved;
-		try { localStorage.setItem(KEY, mode === 'auto' ? '' : mode); } catch {}
-		buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === mode)));
-	};
-	buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.themeSet!)));
-	buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeSet === stored())));
-</script>
+				) : depth === 0 ? (
+					<section>
+						<h2 class="heading">{entry.label}</h2>
+						<Astro.self entries={entry.entries} depth={1} nested />
+					</section>
+				) : (
+					<details open={hasCurrent(entry) || !entry.collapsed} class="sub">
+						<summary>
+							<span>{entry.label}</span>
+							<ChevronRight class="caret" size={15} strokeWidth={2.2} aria-hidden="true" />
+						</summary>
+						<div class="sub-body">
+							<Astro.self entries={entry.entries} depth={depth + 1} nested />
+						</div>
+					</details>
+				)}
+			</li>
+		))}
+	</ul>
+)}
 
 <style>
-	.dd-sidebar { padding-block: 0.5rem 5rem; }
+	.dd-sidebar { padding-block: 0.5rem 2rem; }
 
 	.quick { margin: 0 0 1.75rem; padding: 0; list-style: none; }
 	.quick a {
@@ -79,40 +107,72 @@ const quick = [
 	.quick :global(svg) { flex: 0 0 auto; color: var(--sl-color-gray-3); }
 	.quick a:hover :global(svg) { color: var(--sl-color-white); }
 
-	.theme-dock {
-		position: fixed;
-		z-index: 5;
-		inset-block-end: 0;
-		inset-inline-start: 0;
-		display: none;
-		width: var(--sl-sidebar-width);
-		padding: 0.9rem 1.5rem 1.1rem;
-		background: linear-gradient(to top, var(--sl-color-bg-sidebar) 70%, transparent);
-		pointer-events: none;
-	}
-	@media (min-width: 50rem) { .theme-dock { display: block; } }
+	.list { margin: 0; padding: 0; list-style: none; }
 
-	.theme-toggle {
-		display: inline-flex;
-		gap: 0.15rem;
-		padding: 0.25rem;
-		border: 1px solid var(--sl-color-gray-5);
-		border-radius: 999px;
-		background: var(--sl-color-bg-sidebar);
-		pointer-events: auto;
+	.list--root > li + li { margin-top: 1.9rem; }
+
+	.heading {
+		margin: 0 0 0.45rem;
+		padding-inline: 0.75rem;
+		color: var(--sl-color-white);
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: -0.005em;
 	}
-	.theme-toggle button {
-		display: grid;
-		place-items: center;
-		width: 1.9rem;
-		height: 1.9rem;
-		border: 0;
+
+	.link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding: 0.5rem 0.75rem;
+		border-radius: 0.5rem;
+		color: var(--sl-color-gray-2);
+		font-size: 0.93rem;
+		font-weight: 500;
+		line-height: 1.35;
+		text-decoration: none;
+		transition: color 120ms ease, background-color 120ms ease;
+	}
+	.link span:first-child { min-width: 0; overflow-wrap: anywhere; }
+	.link:hover { background: color-mix(in srgb, var(--sl-color-gray-3) 12%, transparent); color: var(--sl-color-white); }
+	.link:focus-visible { outline: 2px solid var(--dd-link); outline-offset: -2px; }
+
+	/* Trang đang đọc: chỉ đổi màu chữ sang blurple, không tô nền */
+	.link[aria-current='page'] { color: var(--dd-link); font-weight: 700; background: transparent; }
+
+	.badge {
+		flex: 0 0 auto;
+		padding: 0.05rem 0.5rem;
 		border-radius: 999px;
-		background: transparent;
-		color: var(--sl-color-gray-3);
+		background: color-mix(in srgb, var(--dd-link) 18%, transparent);
+		color: var(--dd-link);
+		font-size: 0.7rem;
+		font-weight: 600;
+	}
+
+	/* Nhóm con (cấp 2+): có thể gập, thụt vào có đường dẫn */
+	.sub summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.5rem 0.75rem;
+		border-radius: 0.5rem;
+		color: var(--sl-color-gray-1);
+		font-size: 0.93rem;
+		font-weight: 600;
+		list-style: none;
 		cursor: pointer;
+		user-select: none;
 	}
-	.theme-toggle button:hover { color: var(--sl-color-white); }
-	.theme-toggle button[aria-pressed='true'] { background: var(--sl-color-gray-5); color: var(--sl-color-white); }
-	.theme-toggle button:focus-visible { outline: 2px solid var(--dd-link); outline-offset: 1px; }
+	.sub summary::-webkit-details-marker { display: none; }
+	.sub summary:hover { color: var(--sl-color-white); }
+	.sub summary:focus-visible { outline: 2px solid var(--dd-link); outline-offset: -2px; }
+	.caret { color: var(--sl-color-gray-3); transition: transform 150ms ease; }
+	.sub[open] > summary .caret { transform: rotate(90deg); }
+	.sub-body { margin-inline-start: 1.1rem; border-inline-start: 1px solid var(--sl-color-hairline); padding-inline-start: 0.25rem; }
+
+	@media (prefers-reduced-motion: reduce) {
+		.link, .caret { transition: none; }
+	}
 </style>
